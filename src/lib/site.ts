@@ -1,6 +1,6 @@
 // Gegevens van de zaak. Een onbekend gegeven (bv. postcode of e-mail) blijft een lege string:
 // de site laat de bijbehorende regel, link of schema-eigenschap dan weg.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://motorapp-website.pages.dev').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://motorwebsite.pages.dev').replace(/\/+$/, '');
 
 type Nummer = { label: string; e164: string };
 
