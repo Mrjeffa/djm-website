@@ -59,12 +59,12 @@ export const CONTENT_FALLBACK: WebsiteContent = {
 
 export const INSTELLINGEN_FALLBACK: Instellingen = {
   openingstijden: {
-    ma: { open: null, sluit: null, gesloten: true },
-    di: { open: null, sluit: null, gesloten: true },
-    wo: { open: '09:00', sluit: '17:00', gesloten: false },
-    do: { open: '09:00', sluit: '17:00', gesloten: false },
-    vr: { open: '09:00', sluit: '17:00', gesloten: false },
-    za: { open: '10:00', sluit: '16:00', gesloten: false },
+    ma: { open: '09:00', sluit: '17:30', gesloten: false },
+    di: { open: '09:00', sluit: '17:30', gesloten: false },
+    wo: { open: '09:00', sluit: '17:30', gesloten: false },
+    do: { open: '09:00', sluit: '17:30', gesloten: false },
+    vr: { open: '09:00', sluit: '17:30', gesloten: false },
+    za: { open: '09:00', sluit: '16:00', gesloten: false },
     zo: { open: null, sluit: null, gesloten: true },
   },
   gesloten_dagen: [],
