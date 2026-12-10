@@ -1,4 +1,5 @@
 // Client-safe: geen server imports
+import { BEDRIJF } from './site';
 
 export type DagCode = 'ma' | 'di' | 'wo' | 'do' | 'vr' | 'za' | 'zo';
 
@@ -48,22 +49,22 @@ export type Instellingen = {
 export const CONTENT_FALLBACK: WebsiteContent = {
   hero_regel1: 'Jouw vrijheid.',
   hero_regel2: 'Vind hem hier.',
-  hero_ondertitel: 'Occasion motoren kopen, je motor verkopen of laten onderhouden. Eerlijk geprijsd en met persoonlijk advies.',
+  hero_ondertitel: 'Onderhoud en reparatie, nieuwe banden en winterstalling voor je motor. Ook voor occasions en het verkopen van je motor kun je bij ons terecht.',
   service_intro: 'Nieuwe klant en moet je motor onderhouden of gerepareerd worden? Vul het formulier in, dan plannen we een afspraak met je in.',
-  footer_tagline: 'Motorzaak in Tholen, Zeeland. Al 25 jaar occasions, inkoop en werkplaats onder één dak.',
-  over_ons_intro: 'We nemen De Jonge Motoren over: 25 jaar reputatie en dezelfde eerlijke aanpak.',
+  footer_tagline: `Motorzaak in ${BEDRIJF.plaats} (gemeente ${BEDRIJF.gemeente}). Onderhoud, reparatie, banden, winterstalling, occasions en inkoop.`,
+  over_ons_intro: `${BEDRIJF.naam} is een motorzaak aan de ${BEDRIJF.straat} in ${BEDRIJF.plaats} voor onderhoud, reparatie, banden, winterstalling, occasions en inkoop van motoren.`,
   proefrit_intro: 'Een motor koop je niet op basis van foto\'s. Kom langs, rij hem en voel of hij bij je past.',
   inkoop_ondertitel: 'Vrijblijvende taxatie, eerlijke prijs en snelle afhandeling.',
 };
 
 export const INSTELLINGEN_FALLBACK: Instellingen = {
   openingstijden: {
-    ma: { open: null, sluit: null, gesloten: true },
-    di: { open: null, sluit: null, gesloten: true },
-    wo: { open: '09:00', sluit: '17:00', gesloten: false },
-    do: { open: '09:00', sluit: '17:00', gesloten: false },
-    vr: { open: '09:00', sluit: '17:00', gesloten: false },
-    za: { open: '10:00', sluit: '16:00', gesloten: false },
+    ma: { open: '09:00', sluit: '17:30', gesloten: false },
+    di: { open: '09:00', sluit: '17:30', gesloten: false },
+    wo: { open: '09:00', sluit: '17:30', gesloten: false },
+    do: { open: '09:00', sluit: '17:30', gesloten: false },
+    vr: { open: '09:00', sluit: '17:30', gesloten: false },
+    za: { open: '09:00', sluit: '16:00', gesloten: false },
     zo: { open: null, sluit: null, gesloten: true },
   },
   gesloten_dagen: [],

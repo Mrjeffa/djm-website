@@ -8,8 +8,8 @@ import PageHeader from '@/components/PageHeader';
 import ProductCard from '@/components/ProductCard';
 import JsonLd from '@/components/JsonLd';
 
-const TITEL = 'Motoronderdelen en accessoires in Tholen';
-const DESCRIPTION = 'Motoronderdelen en accessoires bij De Jonge Motoren in Tholen. Bekijk wat er op voorraad is en vraag via WhatsApp naar de beschikbaarheid.';
+const TITEL = 'Motoronderdelen en accessoires';
+const DESCRIPTION = `Motoronderdelen en accessoires bij ${BEDRIJF.naam} in ${BEDRIJF.plaats}. Bekijk wat er op voorraad is en vraag via WhatsApp naar de beschikbaarheid.`;
 
 type Params = { categorie?: string };
 

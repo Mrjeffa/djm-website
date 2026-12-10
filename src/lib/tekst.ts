@@ -1,4 +1,4 @@
-// Gedeelde regels voor tekst uit de DJM-app (markdown-subset).
+// Gedeelde regels voor tekst uit de app (markdown-subset).
 export const isInternPad = (u: string) => /^\/([^/\\].*)?$/.test(u);
 export const isWebadres = (u: string) => /^https:\/\/[^\s"<>]+$/.test(u);
 

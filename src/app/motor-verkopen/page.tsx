@@ -10,8 +10,8 @@ import InkoopForm from '@/components/forms/InkoopForm';
 import FaqList from '@/components/FaqList';
 import JsonLd from '@/components/JsonLd';
 
-const TITEL = 'Motor verkopen in Zeeland en West-Brabant';
-const DESCRIPTION = 'Verkoop je motor aan De Jonge Motoren in Tholen. Vul merk, model en kilometerstand in, ontvang een vrijblijvende taxatie en regel overdracht en betaling direct.';
+const TITEL = `Motor verkopen in ${BEDRIJF.provincie}`;
+const DESCRIPTION = `Verkoop je motor aan ${BEDRIJF.naam} in ${BEDRIJF.plaats}. Vul merk, model en kilometerstand in, ontvang een vrijblijvende taxatie en regel overdracht en betaling direct.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCms();
@@ -25,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const STAPPEN = [
-  { titel: 'Vul je motor in', tekst: 'Merk, model, bouwjaar en kilometerstand, plus je naam en telefoonnummer. Daarna stuur je foto\'s via WhatsApp of mail.' },
+  { titel: 'Vul je motor in', tekst: `Merk, model, bouwjaar en kilometerstand, plus je naam en telefoonnummer. Daarna stuur je foto's via ${BEDRIJF.email ? 'WhatsApp of mail' : 'WhatsApp'}.` },
   { titel: 'We bellen je terug', tekst: 'We vragen naar de staat, het onderhoud en eventuele schade, en spreken een taxatie af.' },
-  { titel: 'Taxatie en bod', tekst: 'Je komt langs in Tholen of we spreken een andere plek af. We bekijken de motor samen en doen je een bod.' },
+  { titel: 'Taxatie en bod', tekst: `Je komt langs in ${BEDRIJF.plaats} of we spreken een andere plek af. We bekijken de motor samen en doen je een bod.` },
   { titel: 'Overdracht en betaling', tekst: 'Ga je akkoord, dan regelen we de overschrijving en de betaling direct.' },
 ];
 const VOORDELEN = [
@@ -48,7 +48,7 @@ export default async function MotorVerkopenPage() {
     <>
       <JsonLd data={graph(
         webPage('/motor-verkopen', titel, DESCRIPTION, 'WebPage', {
-          mainEntity: { '@type': 'Service', name: 'Motor inkoop', serviceType: 'Inkoop van gebruikte motoren', provider: { '@id': ORG_ID }, areaServed: ['Zeeland', 'West-Brabant'] },
+          mainEntity: { '@type': 'Service', name: 'Motor inkoop', serviceType: 'Inkoop van gebruikte motoren', provider: { '@id': ORG_ID }, areaServed: BEDRIJF.werkgebied },
         }),
         breadcrumb([{ name: 'Motor verkopen', path: '/motor-verkopen' }]),
         faqNode('/motor-verkopen', faqs),

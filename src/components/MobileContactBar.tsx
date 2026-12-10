@@ -11,7 +11,7 @@ export default function MobileContactBar() {
       <a href={`tel:${BEDRIJF.telefoon.e164}`} className={`${item} bg-red`}>
         <Phone size={18} aria-hidden /> Bellen
       </a>
-      <a href={whatsappUrl('Hoi De Jonge Motoren, ik heb een vraag.')} target="_blank" rel="noopener noreferrer" className={item}>
+      <a href={whatsappUrl(`Hoi ${BEDRIJF.kort}, ik heb een vraag.`)} target="_blank" rel="noopener noreferrer" className={item}>
         <MessageCircle size={18} aria-hidden /> WhatsApp
       </a>
       <a href={BEDRIJF.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${item} border-l border-line-dark`}>

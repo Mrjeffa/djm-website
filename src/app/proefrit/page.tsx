@@ -12,7 +12,7 @@ import ProefritForm from '@/components/forms/ProefritForm';
 import JsonLd from '@/components/JsonLd';
 
 const TITEL = 'Proefrit maken met een occasion';
-const DESCRIPTION = 'Plan een gratis proefrit met een occasion van De Jonge Motoren in Tholen. Neem je rijbewijs (A of A2) en eigen helm mee. Aanvragen kan online, telefonisch of via WhatsApp.';
+const DESCRIPTION = `Plan een gratis proefrit met een occasion van ${BEDRIJF.naam} in ${BEDRIJF.plaats}. Neem je rijbewijs (A of A2) en eigen helm mee. Aanvragen kan online, telefonisch of via WhatsApp.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getCms()).seo('proefrit', TITEL, DESCRIPTION);
@@ -60,7 +60,7 @@ export default async function ProefritPage({ searchParams }: { searchParams: Pro
               </tbody>
             </table>
             <h2 className="mt-12 text-3xl">Hoe gaat het?</h2>
-            <div className="prose-djm mt-4">
+            <div className="prose-site mt-4">
               <Tekst waarde={cms.tekst('proefrit.werkwijze', 'Je vraagt de proefrit aan en wij bellen je om een moment af te spreken. Op de afgesproken dag staat de motor klaar en rij je op je eigen tempo een rondje. Bevalt de motor, dan bespreken we de koop. Bevalt hij niet, dan zoeken we samen verder.')} />
               <p>Nog geen keuze gemaakt? Bekijk eerst de <Link href="/occasions">occasions</Link>.</p>
             </div>

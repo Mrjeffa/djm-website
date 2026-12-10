@@ -73,9 +73,9 @@ export default function InkoopForm() {
       form.bouwjaar && `Bouwjaar: ${form.bouwjaar}`,
       form.km && `Kilometerstand: ${Number(form.km.replace(/\./g, '')).toLocaleString('nl-NL')} km`,
     ].filter(Boolean).join('\n');
-    const mailBody = `Hoi De Jonge Motoren,\n\nHierbij de foto's van mijn motor voor de taxatie.\n\n${gegevens}\n\nGroet,\n${form.naam.trim()}`;
-    const mailHref = `mailto:${BEDRIJF.email}?subject=${encodeURIComponent(`Foto's voor taxatie: ${motor}`)}&body=${encodeURIComponent(mailBody.replace(/\n/g, '\r\n'))}`;
-    const appHref = whatsappUrl(`Hoi De Jonge Motoren, hierbij de foto's van mijn motor voor de taxatie.\n\n${gegevens}`);
+    const mailBody = `Hoi ${BEDRIJF.kort},\n\nHierbij de foto's van mijn motor voor de taxatie.\n\n${gegevens}\n\nGroet,\n${form.naam.trim()}`;
+    const mailHref = BEDRIJF.email && `mailto:${BEDRIJF.email}?subject=${encodeURIComponent(`Foto's voor taxatie: ${motor}`)}&body=${encodeURIComponent(mailBody.replace(/\n/g, '\r\n'))}`;
+    const appHref = whatsappUrl(`Hoi ${BEDRIJF.kort}, hierbij de foto's van mijn motor voor de taxatie.\n\n${gegevens}`);
 
     return (
       <div className="space-y-6">
@@ -86,15 +86,18 @@ export default function InkoopForm() {
         <div className="border border-line bg-white p-6">
           <h3 className="flex items-center gap-2 text-2xl"><Camera size={24} className="text-red" aria-hidden /> Stuur ook foto&apos;s mee</h3>
           <p className="mt-2 text-muted">
-            Met foto&apos;s kunnen we je motor sneller en nauwkeuriger taxeren. Kies hieronder mail of WhatsApp: je gegevens staan al in het bericht, je hoeft alleen de foto&apos;s toe te voegen en te versturen.
+            Met foto&apos;s kunnen we je motor sneller en nauwkeuriger taxeren. {BEDRIJF.email ? 'Kies hieronder mail of WhatsApp' : 'Stuur ze via WhatsApp'}: je gegevens staan al in het bericht, je hoeft alleen de foto&apos;s toe te voegen en te versturen.
           </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className={`mt-5 grid gap-3 ${mailHref ? 'sm:grid-cols-2' : ''}`}>
             <a href={appHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
               <MessageCircle size={18} aria-hidden /> Foto&apos;s via WhatsApp
             </a>
-            <a href={mailHref} className="btn btn-dark">
-              <Mail size={18} aria-hidden /> Foto&apos;s via mail
-            </a>
+            {/* Mail alleen als er een e-mailadres is ingevuld */}
+            {mailHref && (
+              <a href={mailHref} className="btn btn-dark">
+                <Mail size={18} aria-hidden /> Foto&apos;s via mail
+              </a>
+            )}
           </div>
           <p className="mt-4 text-sm text-muted">
             Handig: beide zijkanten, voor- en achterkant, het dashboard met de kilometerstand en eventuele schade of gebruikssporen.
@@ -147,7 +150,7 @@ export default function InkoopForm() {
             <input {...fieldProps('ik-telefoon', fouten.telefoon, 'hint')} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12345678"
               value={form.telefoon} onChange={e => zet('telefoon', e.target.value)} onBlur={() => valideer('telefoon')} />
           </Field>
-          <p className="text-sm text-muted">Na het versturen kun je met één klik foto&apos;s sturen via WhatsApp of mail.</p>
+          <p className="text-sm text-muted">Na het versturen kun je met één klik foto&apos;s sturen via {BEDRIJF.email ? 'WhatsApp of mail' : 'WhatsApp'}.</p>
           {status === 'fout' && <Foutmelding />}
           <div className="flex flex-col-reverse gap-3 sm:flex-row">
             <button type="button" onClick={() => setStap(1)} className="btn btn-outline sm:w-auto">

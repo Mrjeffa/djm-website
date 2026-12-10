@@ -7,5 +7,5 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
 
-/logo-djm.*
+/logo-mst.*
   Cache-Control: public,max-age=2592000

@@ -177,12 +177,12 @@ export default async function OccasionPage({ params }: Props) {
             {m.beschrijving && (
               <>
                 <h2 className="mt-12 text-3xl">Omschrijving</h2>
-                <div className="prose-djm mt-5 whitespace-pre-line">{m.beschrijving}</div>
+                <div className="prose-site mt-5 whitespace-pre-line">{m.beschrijving}</div>
               </>
             )}
           </section>
 
-          <aside className="space-y-4 lg:col-span-5 xl:col-span-4" aria-label="Meer van De Jonge Motoren">
+          <aside className="space-y-4 lg:col-span-5 xl:col-span-4" aria-label={`Meer van ${BEDRIJF.naam}`}>
             <Link href="/motor-verkopen" className="block border border-line p-6 hover:border-ink">
               <h2 className="text-xl">Je huidige motor verkopen?</h2>
               <p className="mt-2 text-sm text-muted">Laat hem vrijblijvend taxeren door {BEDRIJF.naam}.</p>

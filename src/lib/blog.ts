@@ -1,4 +1,4 @@
-// Blog uit de DJM-app (tabel blog_posts). Alleen gepubliceerde artikelen zijn leesbaar (RLS).
+// Blog uit de app (tabel blog_posts). Alleen gepubliceerde artikelen zijn leesbaar (RLS).
 // Oude adressen (oude_slugs) verwijzen door naar het nieuwe. Is de database onbereikbaar, dan
 // gelden de artikelen uit de code (src/content/blog.ts), zodat /blog nooit leeg breekt.
 import { cache } from 'react';

@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight, Bike, Clock, MapPin, Smartphone, Tag, Wrench } from 'lucide-react';
+import { ArrowRight, Bike, Clock, MapPin, MessageCircle, Smartphone, Snowflake, Tag, Wrench } from 'lucide-react';
 import { getMotors } from '@/lib/motors';
 import { getInstellingen } from '@/lib/getInstellingen';
 import { CONTENT_FALLBACK, euro, formatOpeningsTijden, tarief, vandaagStatus } from '@/lib/instellingen';
 import { afbeeldingSrc, afbeeldingSrcSet, getCms } from '@/lib/cms';
 import { getFaqs } from '@/lib/faq';
-import { BEDRIJF } from '@/lib/site';
+import { BEDRIJF, POSTCODE_PLAATS, whatsappUrl } from '@/lib/site';
 import { faqNode, graph, itemList, webPage } from '@/lib/schema';
 import MotorCard from '@/components/MotorCard';
 import InkoopForm from '@/components/forms/InkoopForm';
@@ -15,21 +15,21 @@ import JsonLd from '@/components/JsonLd';
 import { Tekst } from '@/components/Markdown';
 
 const HERO_FOTO = { url: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87', alt: 'Rode sportmotor in een donkere garage', breedte: 1600, hoogte: 1867 };
-const TITEL = 'De Jonge Motoren | Motor occasions en werkplaats in Tholen';
-const DESCRIPTION = 'De Jonge Motoren in Tholen: motor occasions kopen, je motor verkopen, onderhoud en winterstalling. Al 25 jaar aan de Stevinweg 14, vlak bij Bergen op Zoom.';
+const TITEL = `${BEDRIJF.naam} | Motoronderhoud, reparatie en occasions`;
+const DESCRIPTION = `${BEDRIJF.naam} in ${BEDRIJF.plaats}: onderhoud en reparatie van je motor, banden, winterstalling, occasions kopen en je motor verkopen.`;
 
 // Teksten die de beheerder in de app kan aanpassen; dit is de terugval als een veld leeg is
 const USPS = [
-  { titel: `${BEDRIJF.jarenErvaring} jaar in Tholen`, tekst: 'Vertrouwd adres aan de Stevinweg' },
+  { titel: 'Eigen werkplaats', tekst: 'Onderhoud, reparatie en banden' },
   { titel: 'Gratis proefrit', tekst: 'Met een geldig A- of A2-rijbewijs' },
   { titel: 'Inkoop alle merken', tekst: 'Vrijblijvende taxatie van je motor' },
-  { titel: 'Eigen werkplaats', tekst: 'Onderhoud, reparatie en stalling' },
+  { titel: 'Winterstalling', tekst: 'Je motor veilig de winter door' },
 ];
-const USP_ICONEN = [MapPin, Bike, Tag, Wrench];
+const USP_ICONEN = [Wrench, Bike, Tag, Snowflake];
 const ROUTES = [
-  { titel: 'Motor kopen', tekst: `Bekijk de occasions die nu bij ${BEDRIJF.naam} staan, met foto's, kilometerstand en prijs. Plan daarna een proefrit in Tholen.` },
+  { titel: 'Motor kopen', tekst: `Bekijk de occasions die nu bij ${BEDRIJF.kort} staan, met foto's, kilometerstand en prijs. Plan daarna een proefrit in ${BEDRIJF.plaats}.` },
   { titel: 'Motor verkopen', tekst: 'Vul het merk, model en de kilometerstand in. We bellen je voor een vrijblijvende taxatie en regelen de overdracht.' },
-  { titel: 'Onderhoud en reparatie', tekst: 'Van kleine beurt tot banden, remmen en diagnose. Nieuwe klanten vragen een afspraak aan via de website.' },
+  { titel: 'Onderhoud en reparatie', tekst: 'Van kleine en grote beurt tot nieuwe banden en reparaties. Nieuwe klanten vragen een afspraak aan via de website.' },
 ];
 const ROUTE_LINKS = [
   { href: '/occasions', cta: 'Naar de occasions' },
@@ -66,7 +66,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={graph(
-        webPage('/', 'De Jonge Motoren', DESCRIPTION),
+        webPage('/', BEDRIJF.naam, DESCRIPTION),
         uitgelicht.length ? [{ ...itemList(uitgelicht.map(m => `/occasions/${m.slug}`)), name: 'Nieuwste occasions' }] : [],
         faqNode('/', faqs),
       )} />
@@ -76,7 +76,7 @@ export default async function HomePage() {
         <div className="container-site grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-7">
             <h1>
-              <span className="eyebrow block">{cms.tekst('home.hero.eyebrow', 'Motorzaak in Tholen · occasions, inkoop en werkplaats')}</span>
+              <span className="eyebrow block">{cms.tekst('home.hero.eyebrow', `Motorzaak in ${BEDRIJF.plaats} · werkplaats, occasions en inkoop`)}</span>
               <span className="mt-5 block text-[clamp(3.25rem,8.5vw,7.25rem)] leading-[0.9]">
                 {cms.tekst('home.hero.titel1', CONTENT_FALLBACK.hero_regel1)}<br /><span className="text-red-on-dark">{cms.tekst('home.hero.titel2', CONTENT_FALLBACK.hero_regel2)}</span>
               </span>
@@ -175,7 +175,7 @@ export default async function HomePage() {
         <div className="container-site grid gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow">Motor verkopen</p>
-            <h2 id="inkoop-titel" className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">{cms.tekst('home.inkoop.titel', 'Verkoop je motor aan De Jonge Motoren')}</h2>
+            <h2 id="inkoop-titel" className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">{cms.tekst('home.inkoop.titel', `Verkoop je motor aan ${BEDRIJF.kort}`)}</h2>
             <Tekst waarde={cms.tekst('home.inkoop.tekst', CONTENT_FALLBACK.inkoop_ondertitel)} className="mt-5 max-w-xl text-lg text-muted" />
             <ol className="mt-10 space-y-6">
               {stappen.map(({ titel, tekst }, i) => (
@@ -208,14 +208,15 @@ export default async function HomePage() {
               {stalling && <Link href="/winterstalling" className="btn btn-outline">Winterstalling vanaf {euro(stalling)}</Link>}
             </div>
           </div>
-          <ul className="grid gap-px bg-line-dark sm:grid-cols-2 lg:col-span-7">
-            {(inst.diensten.length ? inst.diensten : []).slice(0, 6).map(g => (
+          {/* Zonder diensten uit de app (bv. database onbereikbaar) geen leeg grijs vlak tonen */}
+          {inst.diensten.length > 0 && <ul className="grid gap-px bg-line-dark sm:grid-cols-2 lg:col-span-7">
+            {inst.diensten.slice(0, 6).map(g => (
               <li key={g.label} className="bg-dark p-6">
                 <h3 className="text-xl">{g.label}</h3>
                 <p className="mt-2 text-[15px] text-muted-on-dark">{g.items.slice(0, 4).map(i => i.naam).join(', ')}</p>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </section>
 
@@ -224,18 +225,18 @@ export default async function HomePage() {
         <div className="container-site grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="eyebrow">Over ons</p>
-            <h2 id="over-titel" className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">{cms.tekst('home.over.titel', 'Nieuwe eigenaren, dezelfde werkplaats')}</h2>
+            <h2 id="over-titel" className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">{cms.tekst('home.over.titel', `Je motorzaak in ${BEDRIJF.plaats}`)}</h2>
             <Tekst className="mt-5 text-lg text-muted" waarde={cms.tekst('home.over.tekst', `${CONTENT_FALLBACK.over_ons_intro}
 
-Léon en Diana de Jonge bouwden ${BEDRIJF.naam} in ${BEDRIJF.jarenErvaring} jaar op tot een vertrouwd adres voor motorrijders uit Tholen en omgeving. Jeffrey en Anouk zetten het bedrijf voort op hetzelfde adres.`)} />
-            <Link href="/over-ons" className="link-arrow mt-8">Lees ons verhaal <ArrowRight size={16} aria-hidden /></Link>
+Een werkplaatsafspraak, een proefrit, winterstalling of een taxatie van je motor vraag je eenvoudig aan via deze website. We bellen je terug om een moment af te spreken.`)} />
+            <Link href="/over-ons" className="link-arrow mt-8">Meer over {BEDRIJF.kort} <ArrowRight size={16} aria-hidden /></Link>
           </div>
           <dl className="grid grid-cols-2 gap-px border border-line bg-line">
             {[
-              ['Sinds', `${BEDRIJF.jarenErvaring}+ jaar`],
               ['Adres', `${BEDRIJF.straat}, ${BEDRIJF.plaats}`],
+              ['Werkplaats', 'Onderhoud en reparatie'],
               ['Occasions', motoren.length ? `${motoren.length} op voorraad` : 'Wisselende voorraad'],
-              ['Werkgebied', 'Zeeland en West-Brabant'],
+              ['Ook voor', 'Banden en winterstalling'],
             ].map(([dt, dd]) => (
               <div key={dt} className="bg-white p-6">
                 <dt className="eyebrow text-xs">{dt}</dt>
@@ -246,23 +247,23 @@ Léon en Diana de Jonge bouwden ${BEDRIJF.naam} in ${BEDRIJF.jarenErvaring} jaar
         </div>
       </section>
 
-      {/* APP + REVIEWS */}
+      {/* APP + WHATSAPP */}
       <section className="border-y border-line bg-surface-2 py-16 lg:py-20">
         <div className="container-site grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col bg-white p-8">
             <Smartphone size={28} className="text-red" aria-hidden />
-            <h2 className="mt-4 text-3xl">{cms.tekst('home.app.titel', 'De DJM-app voor klanten')}</h2>
+            <h2 className="mt-4 text-3xl">{cms.tekst('home.app.titel', 'De app voor klanten')}</h2>
             <Tekst className="mt-3 flex-1 text-muted" waarde={cms.tekst('home.app.tekst', `Klanten van ${BEDRIJF.naam} houden in de app het onderhoud en de kilometerstand van hun motor bij, krijgen een seintje als een beurt eraan komt en plannen zelf een afspraak.`)} />
             <p className="mt-6 text-sm text-muted">Je krijgt toegang zodra je klant bent.</p>
           </div>
           <div className="flex flex-col bg-white p-8">
-            <p className="eyebrow">Google-reviews</p>
-            <h2 className="mt-3 text-3xl">Lees wat klanten zeggen</h2>
+            <MessageCircle size={28} className="text-red" aria-hidden />
+            <h2 className="mt-4 text-3xl">Snel een vraag stellen?</h2>
             <p className="mt-3 flex-1 text-muted">
-              Op ons Google-bedrijfsprofiel lees je de ervaringen van klanten die een motor kochten, verkochten of lieten onderhouden.
+              Stuur een WhatsApp naar {BEDRIJF.whatsapp.label} met je vraag of een foto van je motor. Handig voor een onderdeel, een prijsindicatie of de beschikbaarheid van een occasion.
             </p>
-            <a href={BEDRIJF.reviewsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-6 self-start">
-              Bekijk reviews op Google <ArrowRight size={18} aria-hidden />
+            <a href={whatsappUrl(`Hoi ${BEDRIJF.kort}, ik heb een vraag.`)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-6 self-start">
+              <MessageCircle size={18} aria-hidden /> App ons
             </a>
           </div>
         </div>
@@ -279,8 +280,8 @@ Léon en Diana de Jonge bouwden ${BEDRIJF.naam} in ${BEDRIJF.jarenErvaring} jaar
           </div>
           <aside className="lg:col-span-5" aria-labelledby="bezoek-titel">
             <div className="on-dark bg-dark p-8 text-white">
-              <h2 id="bezoek-titel" className="text-3xl">Kom langs in Tholen</h2>
-              <p className="mt-4 text-muted-on-dark">{BEDRIJF.straat}<br />{BEDRIJF.postcode} {BEDRIJF.plaats}</p>
+              <h2 id="bezoek-titel" className="text-3xl">Kom langs in {BEDRIJF.plaats}</h2>
+              <p className="mt-4 text-muted-on-dark">{BEDRIJF.straat}<br />{POSTCODE_PLAATS}</p>
               <dl className="mt-6 space-y-2 border-t border-line-dark pt-6 text-[15px]">
                 {tijden.map(t => (
                   <div key={t.label} className="flex justify-between gap-4">

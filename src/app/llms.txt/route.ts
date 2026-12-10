@@ -4,7 +4,7 @@ import { euro, formatOpeningsTijden, tarief } from '@/lib/instellingen';
 import { getPosts } from '@/lib/blog';
 import { getPaginas, paginaPad } from '@/lib/paginas';
 import { platteTekst } from '@/lib/tekst';
-import { BEDRIJF, SITE_URL } from '@/lib/site';
+import { ADRES, BEDRIJF, SITE_URL, TELEFOON_TEKST } from '@/lib/site';
 
 export const runtime = 'edge';
 export const dynamic = 'force-dynamic';
@@ -23,15 +23,14 @@ export async function GET() {
 
   const body = `# ${BEDRIJF.naam}
 
-> Motorzaak in ${BEDRIJF.plaats} (${BEDRIJF.provincie}) met occasions, inkoop van motoren, een eigen werkplaats, winterstalling en onderdelen. Al ${BEDRIJF.jarenErvaring} jaar aan de ${BEDRIJF.straat}.
+> Motorzaak in ${BEDRIJF.plaats} (gemeente ${BEDRIJF.gemeente}, ${BEDRIJF.provincie}) voor onderhoud en reparatie van motoren, banden, winterstalling, occasions en inkoop van motoren.
 
 ## Belangrijkste feiten
 
 - Naam: ${BEDRIJF.naam} (${BEDRIJF.kort})
-- Adres: ${BEDRIJF.straat}, ${BEDRIJF.postcode} ${BEDRIJF.plaats}, Nederland
-- Telefoon: ${BEDRIJF.telefoon.label}; WhatsApp: ${BEDRIJF.mobiel.label}; e-mail: ${BEDRIJF.email}
+- Adres: ${ADRES}, Nederland
+- Telefoon: ${TELEFOON_TEKST}${BEDRIJF.email ? `; e-mail: ${BEDRIJF.email}` : ''}
 - Openingstijden: ${tijden}. Overige tijden op afspraak.
-- Eigenaren: Jeffrey en Anouk, opvolgers van oprichters Léon en Diana de Jonge
 - Werkgebied: ${BEDRIJF.werkgebied.join(', ')}
 - Proefrit: gratis, met een geldig A- of A2-rijbewijs en eigen helm
 
@@ -42,7 +41,7 @@ ${motoren.slice(0, 30).map(m => `- [${m.naam} (${m.bouwjaar})](${u(motorPad(m))}
 
 ## Diensten
 
-- [Werkplaats](${u('/werkplaats')}): onderhoud, banden, ketting, remmen, diagnose, schadeherstel en aankoopkeuring.
+- [Werkplaats](${u('/werkplaats')}): onderhoud en reparatie, kleine en grote beurt, banden.
 - [Winterstalling](${u('/winterstalling')}): stalling voor 6 maanden, te combineren met poetsen of onderhoud.
 - [Motor verkopen](${u('/motor-verkopen')}): inkoop van motoren van alle merken met vrijblijvende taxatie.
 - [Onderdelen en accessoires](${u('/onderdelen')}): onderdelen en accessoires op voorraad.
@@ -54,7 +53,7 @@ ${tarieven.join('\n') || '- Op aanvraag'}
 
 ## Informatie
 
-- [Over ons](${u('/over-ons')}): geschiedenis van het bedrijf en de overname.
+- [Over ons](${u('/over-ons')}): wat de zaak doet en hoe je een afspraak maakt.
 - [Veelgestelde vragen](${u('/veelgestelde-vragen')}): kopen, verkopen, werkplaats, stalling en openingstijden.
 - [Contact en route](${u('/contact')}): adres, telefoon, WhatsApp en openingstijden.
 ${paginas.filter(p => p.sjabloon === 'info').map(p => `- [${regel(p.titel)}](${u(paginaPad(p))}): ${regel(p.intro)}`).join('\n')}

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { BEDRIJF, whatsappUrl } from '@/lib/site';
+import { BEDRIJF, POSTCODE_PLAATS, whatsappUrl } from '@/lib/site';
 import { formatOpeningsTijden, type Instellingen } from '@/lib/instellingen';
 import { Tekst } from './Markdown';
 
@@ -8,6 +8,7 @@ type MenuPagina = { href: string; label: string; sjabloon: 'dienst' | 'info' };
 
 const KOLOMMEN = [
   {
+    id: 'aanbod',
     titel: 'Aanbod',
     links: [
       { href: '/occasions', label: 'Motor occasions' },
@@ -16,6 +17,7 @@ const KOLOMMEN = [
     ],
   },
   {
+    id: 'diensten',
     titel: 'Diensten',
     links: [
       { href: '/werkplaats', label: 'Werkplaats en onderhoud' },
@@ -24,7 +26,8 @@ const KOLOMMEN = [
     ],
   },
   {
-    titel: 'Over DJM',
+    id: 'over',
+    titel: `Over ${BEDRIJF.kort}`,
     links: [
       { href: '/over-ons', label: 'Over ons' },
       { href: '/veelgestelde-vragen', label: 'Veelgestelde vragen' },
@@ -36,13 +39,13 @@ const KOLOMMEN = [
 
 export default function Footer({ instellingen, tagline, paginas = [] }: { instellingen: Instellingen; tagline: string; paginas?: MenuPagina[] }) {
   const tijden = formatOpeningsTijden(instellingen);
-  // Eigen dienst- en infopagina's uit de app ("Tonen in menu") onder Diensten en Over DJM
+  // Eigen dienst- en infopagina's uit de app ("Tonen in menu") onder Diensten en de kolom "Over"
   const kolommen = KOLOMMEN.map(k => ({
     ...k,
     links: [
       ...k.links,
       ...paginas
-        .filter(p => (k.titel === 'Diensten' && p.sjabloon === 'dienst') || (k.titel === 'Over DJM' && p.sjabloon === 'info'))
+        .filter(p => (k.id === 'diensten' && p.sjabloon === 'dienst') || (k.id === 'over' && p.sjabloon === 'info'))
         .map(p => ({ href: p.href, label: p.label })),
     ],
   }));
@@ -52,28 +55,30 @@ export default function Footer({ instellingen, tagline, paginas = [] }: { instel
       <div className="container-site grid gap-12 py-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-djm.webp" alt={BEDRIJF.naam} width={560} height={234} loading="lazy" className="h-16 w-auto" />
+          <img src="/logo-mst.webp" alt={BEDRIJF.naam} width={560} height={234} loading="lazy" className="h-16 w-auto" />
           <Tekst className="mt-5 max-w-sm text-muted-on-dark" waarde={tagline} />
           <address className="mt-6 space-y-3 not-italic">
             <a href={BEDRIJF.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white text-muted-on-dark">
               <MapPin size={18} className="mt-0.5 shrink-0 text-red-on-dark" aria-hidden />
-              <span>{BEDRIJF.straat}<br />{BEDRIJF.postcode} {BEDRIJF.plaats}</span>
+              <span>{BEDRIJF.straat}<br />{POSTCODE_PLAATS}</span>
             </a>
             <a href={`tel:${BEDRIJF.telefoon.e164}`} className="flex gap-3 text-muted-on-dark hover:text-white">
               <Phone size={18} className="shrink-0 text-red-on-dark" aria-hidden /> {BEDRIJF.telefoon.label}
             </a>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-muted-on-dark hover:text-white">
-              <MessageCircle size={18} className="shrink-0 text-red-on-dark" aria-hidden /> WhatsApp {BEDRIJF.mobiel.label}
+              <MessageCircle size={18} className="shrink-0 text-red-on-dark" aria-hidden /> WhatsApp {BEDRIJF.whatsapp.label}
             </a>
-            <a href={`mailto:${BEDRIJF.email}`} className="flex gap-3 text-muted-on-dark hover:text-white">
-              <Mail size={18} className="shrink-0 text-red-on-dark" aria-hidden /> {BEDRIJF.email}
-            </a>
+            {BEDRIJF.email && (
+              <a href={`mailto:${BEDRIJF.email}`} className="flex gap-3 text-muted-on-dark hover:text-white">
+                <Mail size={18} className="shrink-0 text-red-on-dark" aria-hidden /> {BEDRIJF.email}
+              </a>
+            )}
           </address>
         </div>
 
         <div className="grid gap-10 sm:grid-cols-3 lg:col-span-5">
           {kolommen.map(k => (
-            <nav key={k.titel} aria-label={k.titel}>
+            <nav key={k.id} aria-label={k.titel}>
               <h2 className="font-display text-base tracking-[0.14em] text-white">{k.titel}</h2>
               <ul className="mt-4 space-y-1">
                 {k.links.map(l => (

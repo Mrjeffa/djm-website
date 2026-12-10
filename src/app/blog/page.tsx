@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { OG_IMAGE } from '@/lib/site';
+import { BEDRIJF, OG_IMAGE } from '@/lib/site';
 import { ArrowRight } from 'lucide-react';
 import { datumNL, getPosts } from '@/lib/blog';
 import { ORG_ID, abs, breadcrumb, graph, webPage } from '@/lib/schema';
@@ -8,7 +8,7 @@ import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 
 const TITEL = 'Motortips en koopadvies';
-const DESCRIPTION = 'Tips van De Jonge Motoren over motor occasions kopen, beginnersmotoren, verzekeren en onderhoud dat je zelf kunt doen.';
+const DESCRIPTION = `Motortips van ${BEDRIJF.naam} over occasions kopen, beginnersmotoren, verzekeren en onderhoud dat je zelf kunt doen.`;
 
 export const metadata: Metadata = {
   title: 'Blog: motortips en koopadvies',

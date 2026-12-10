@@ -1,4 +1,4 @@
-// Website-inhoud uit de DJM-app ("Website aanpassen"): tabel website_blokken.
+// Website-inhoud uit de app ("Website aanpassen"): tabel website_blokken.
 //
 // Eén query per bezoek (React cache), met terugval op de tekst in de code als een veld
 // ontbreekt, leeg is, een onbekende code bevat of de database onbereikbaar is. Zo blijft de
@@ -30,20 +30,27 @@ export const getBlokken = cache(async (): Promise<Map<string, unknown>> => {
   }
 });
 
-/** Vult {jaren}, {telefoon}, {whatsapp} en {tarief:sleutel} in. null als een code niet in te vullen is. */
+// Zin met de oude code {jaren} (aantal jaren ervaring). Die wordt niet meer ingevuld, dus de
+// hele zin valt weg; staat de code midden in een zin, dan verdwijnt die zin ook.
+const JAREN_ZIN = /([ \t]*)[^.!?\n]*\{jaren\}[^.!?\n]*(?:[.!?]+|$)[ \t]*/gm;
+
+/**
+ * Vult {telefoon}, {whatsapp} en {tarief:sleutel} in. null als een code niet in te vullen is.
+ * Een zin met {jaren} valt weg; blijft er niets over, dan is het resultaat een lege string.
+ */
 export function vulCodesIn(tekst: string, inst: Instellingen): string | null {
   let onbekend = false;
-  const uit = tekst.replace(/\{([^{}]{1,60})\}/g, (code, k: string) => {
-    if (k === 'jaren') return String(BEDRIJF.jarenErvaring);
+  const uit = tekst.replace(JAREN_ZIN, '$1').replace(/\{([^{}]{1,60})\}/g, (code, k: string) => {
+    if (k === 'jaren') return '';
     if (k === 'telefoon') return BEDRIJF.telefoon.label;
-    if (k === 'whatsapp') return BEDRIJF.mobiel.label;
+    if (k === 'whatsapp') return BEDRIJF.whatsapp.label;
     const m = k.match(/^tarief:([a-z0-9_]+)$/);
     const bedrag = m ? tarief(inst, m[1]) : null;
     if (bedrag) return euro(bedrag);
     onbekend = true;
     return code;
   });
-  return onbekend ? null : uit;
+  return onbekend ? null : uit.trim();
 }
 
 /** Alleen https-afbeeldingen; 'leeg' = bewust geen afbeelding. */
@@ -76,7 +83,7 @@ export function maakCms(blokken: Map<string, unknown>, inst: Instellingen): Cms 
   const tekst = (sleutel: string, terugval: string) => {
     const v = blokken.get(sleutel);
     if (typeof v !== 'string' || !v.trim()) return terugval;
-    return vulCodesIn(v.trim().slice(0, MAX_TEKST), inst) ?? terugval;
+    return vulCodesIn(v.trim().slice(0, MAX_TEKST), inst) || terugval;
   };
   return {
     tekst,
@@ -92,7 +99,7 @@ export function maakCms(blokken: Map<string, unknown>, inst: Instellingen): Cms 
           const t = (item as Record<string, unknown>)[veld];
           if (typeof t !== 'string' || !t.trim()) return null;
           const gevuld = vulCodesIn(t.trim().slice(0, MAX_TEKST), inst);
-          if (gevuld === null) return null;
+          if (!gevuld) return null;
           uit[veld] = gevuld;
         }
         return uit;

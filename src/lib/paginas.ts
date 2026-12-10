@@ -1,4 +1,4 @@
-// Eigen dienst- en infopagina's uit de DJM-app (tabel website_paginas, fase 5).
+// Eigen dienst- en infopagina's uit de app (tabel website_paginas, fase 5).
 // Dienst: /werkplaats/<slug>, info: /info/<slug>. Alleen gepubliceerde pagina's zijn leesbaar
 // (RLS); oude adressen (oude_slugs) verwijzen door.
 import { cache } from 'react';

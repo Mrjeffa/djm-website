@@ -5,13 +5,13 @@ import { getInstellingen } from '@/lib/getInstellingen';
 import { formatOpeningsTijden, vandaagStatus } from '@/lib/instellingen';
 import { getCms } from '@/lib/cms';
 import { Tekst } from '@/components/Markdown';
-import { BEDRIJF, whatsappUrl, OG_IMAGE } from '@/lib/site';
+import { ADRES, BEDRIJF, POSTCODE_PLAATS, belOfApp, whatsappUrl, OG_IMAGE } from '@/lib/site';
 import { breadcrumb, graph, webPage, ORG_ID } from '@/lib/schema';
 import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 
 const TITEL = 'Contact en route';
-const DESCRIPTION = 'Contact met De Jonge Motoren, Stevinweg 14 in Tholen. Bel 0166-606090, app 06-21908697 of mail info@dejongemotoren.nl. Bekijk de openingstijden en plan je route.';
+const DESCRIPTION = `Contact met ${BEDRIJF.naam}, ${BEDRIJF.straat} in ${BEDRIJF.plaats}. ${belOfApp(true)}${BEDRIJF.email ? ` of mail ${BEDRIJF.email}` : ''}. Bekijk de openingstijden en plan je route.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getCms()).seo('contact', 'Contact, openingstijden en route', DESCRIPTION);
@@ -29,8 +29,9 @@ export default async function ContactPage() {
 
   const kanalen = [
     { icon: Phone, label: 'Bellen', waarde: BEDRIJF.telefoon.label, href: `tel:${BEDRIJF.telefoon.e164}`, tekst: 'Tijdens openingstijden' },
-    { icon: MessageCircle, label: 'WhatsApp', waarde: BEDRIJF.mobiel.label, href: whatsappUrl('Hoi De Jonge Motoren, '), tekst: 'Ook voor foto\'s van je motor' },
-    { icon: Mail, label: 'E-mail', waarde: BEDRIJF.email, href: `mailto:${BEDRIJF.email}`, tekst: 'Voor uitgebreide vragen' },
+    { icon: MessageCircle, label: 'WhatsApp', waarde: BEDRIJF.whatsapp.label, href: whatsappUrl(`Hoi ${BEDRIJF.kort}, `), tekst: 'Ook voor foto\'s van je motor' },
+    // E-mail alleen als er een adres is ingevuld
+    ...(BEDRIJF.email ? [{ icon: Mail, label: 'E-mail', waarde: BEDRIJF.email, href: `mailto:${BEDRIJF.email}`, tekst: 'Voor uitgebreide vragen' }] : []),
   ];
 
   return (
@@ -44,14 +45,14 @@ export default async function ContactPage() {
         crumbs={[{ name: 'Contact', path: '/contact' }]}
         eyebrow="Contact"
         title={TITEL}
-        intro={<Tekst waarde={cms.tekst('contact.intro', `${BEDRIJF.naam} zit aan de ${BEDRIJF.straat}, ${BEDRIJF.postcode} ${BEDRIJF.plaats}. Bel, app of mail ons, of kom langs tijdens openingstijden.`)} />}
+        intro={<Tekst waarde={cms.tekst('contact.intro', `${BEDRIJF.naam} zit aan de ${ADRES}. ${BEDRIJF.email ? 'Bel, app of mail ons' : 'Bel of app ons'}, of kom langs tijdens openingstijden.`)} />}
       />
 
       <section className="py-16 lg:py-20">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(2rem,4vw,3rem)]">Neem contact op</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            <ul className={`mt-8 grid gap-4 ${kanalen.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               {kanalen.map(({ icon: Icon, label, waarde, href, tekst }) => (
                 <li key={label}>
                   <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
@@ -70,7 +71,7 @@ export default async function ContactPage() {
               {[
                 ['Een motor kopen of een proefrit plannen', '/occasions'],
                 ['Je motor laten taxeren en verkopen', '/motor-verkopen'],
-                ['Onderhoud, reparatie of een aankoopkeuring', '/werkplaats'],
+                ['Onderhoud, reparatie of nieuwe banden', '/werkplaats'],
                 ['Winterstalling voor je motor', '/winterstalling'],
                 ['Een onderdeel of accessoire zoeken', '/onderdelen'],
               ].map(([tekst, href]) => (
@@ -100,9 +101,9 @@ export default async function ContactPage() {
             <div className="border border-line p-8">
               <h2 className="flex items-center gap-3 text-3xl"><MapPin size={26} className="text-red" aria-hidden /> Adres</h2>
               <address className="mt-4 not-italic text-lg">
-                {BEDRIJF.naam}<br />{BEDRIJF.straat}<br />{BEDRIJF.postcode} {BEDRIJF.plaats}
+                {BEDRIJF.naam}<br />{BEDRIJF.straat}<br />{POSTCODE_PLAATS}
               </address>
-              <p className="mt-3 text-sm text-muted">In Tholen, Zeeland, vlak bij Bergen op Zoom.</p>
+              <p className="mt-3 text-sm text-muted">In de gemeente {BEDRIJF.gemeente}, {BEDRIJF.provincie}.</p>
               <a href={BEDRIJF.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full">Plan je route</a>
             </div>
           </aside>
