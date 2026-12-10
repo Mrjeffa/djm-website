@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { BEDRIJF } from '@/lib/site';
+import { ADRES, BEDRIJF, BEREIKBAAR } from '@/lib/site';
 import { breadcrumb, graph, webPage } from '@/lib/schema';
 import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 
-const DESCRIPTION = 'Hoe De Jonge Motoren in Tholen omgaat met je persoonsgegevens als je een formulier invult of contact opneemt.';
+const DESCRIPTION = `Hoe ${BEDRIJF.naam} in ${BEDRIJF.plaats} omgaat met je persoonsgegevens als je een formulier invult of contact opneemt.`;
 
 export const metadata: Metadata = {
   title: 'Privacyverklaring',
@@ -16,12 +16,12 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={graph(webPage('/privacy', 'Privacyverklaring', DESCRIPTION), breadcrumb([{ name: 'Privacyverklaring', path: '/privacy' }]))} />
-      <PageHeader crumbs={[{ name: 'Privacyverklaring', path: '/privacy' }]} eyebrow="Juridisch" title="Privacyverklaring" intro="Laatst bijgewerkt op 28 oktober 2026." />
+      <PageHeader crumbs={[{ name: 'Privacyverklaring', path: '/privacy' }]} eyebrow="Juridisch" title="Privacyverklaring" intro="Laatst bijgewerkt op 10 december 2026." />
       <div className="container-site py-16">
-        <div className="prose-djm">
+        <div className="prose-site">
           <h2>1. Wie zijn wij?</h2>
           <p>
-            {BEDRIJF.naam} is een motorzaak aan de {BEDRIJF.straat}, {BEDRIJF.postcode} {BEDRIJF.plaats}. Je bereikt ons via {BEDRIJF.email} of {BEDRIJF.telefoon.label}. KvK-nummer: [in te vullen].
+            {BEDRIJF.naam} is een motorzaak aan de {ADRES}. Je bereikt ons via {BEREIKBAAR}. KvK-nummer: [in te vullen].
           </p>
 
           <h2>2. Welke gegevens verwerken we?</h2>
@@ -62,11 +62,11 @@ export default function PrivacyPage() {
             <li><strong>verwijdering</strong> van je gegevens;</li>
             <li><strong>bezwaar</strong> tegen het verwerken van je gegevens.</li>
           </ul>
-          <p>Mail naar {BEDRIJF.email} om een van deze rechten te gebruiken.</p>
+          <p>{BEDRIJF.email ? `Mail naar ${BEDRIJF.email}` : `Bel of app ${BEDRIJF.telefoon.label}`} om een van deze rechten te gebruiken.</p>
 
           <h2>8. Vragen en klachten</h2>
           <p>
-            Heb je een vraag over deze verklaring, neem dan contact op via {BEDRIJF.email} of {BEDRIJF.telefoon.label}. Je kunt ook een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">Autoriteit Persoonsgegevens</a>.
+            Heb je een vraag over deze verklaring, neem dan contact op via {BEREIKBAAR}. Je kunt ook een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">Autoriteit Persoonsgegevens</a>.
           </p>
         </div>
       </div>

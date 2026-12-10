@@ -1,4 +1,4 @@
-// Veelgestelde vragen uit de DJM-app (tabel website_faq).
+// Veelgestelde vragen uit de app (tabel website_faq).
 // De vraag over openingstijden maakt de website zelf uit de openingstijden, zodat die nooit
 // verouderd raakt. Is de database onbereikbaar, dan gelden de vragen uit de code.
 import { cache } from 'react';

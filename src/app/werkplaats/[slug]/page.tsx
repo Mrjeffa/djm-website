@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getPagina } from '@/lib/paginas';
 import EigenPagina, { eigenPaginaMetadata } from '@/components/EigenPagina';
 
-// Eigen dienstpagina uit de DJM-app ("Website aanpassen" → Dienst- en infopagina's).
+// Eigen dienstpagina uit de app ("Website aanpassen" → Dienst- en infopagina's).
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

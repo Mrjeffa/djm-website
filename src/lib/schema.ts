@@ -14,11 +14,12 @@ export function abs(path: string) {
   return path.startsWith('http') ? path : `${SITE_URL}${path}`;
 }
 
+// Onbekende gegevens (lege postcode of e-mail) laten we weg in plaats van ze te verzinnen.
 function address() {
   return {
     '@type': 'PostalAddress',
     streetAddress: BEDRIJF.straat,
-    postalCode: BEDRIJF.postcode,
+    ...(BEDRIJF.postcode && { postalCode: BEDRIJF.postcode }),
     addressLocality: BEDRIJF.plaats,
     addressRegion: BEDRIJF.provincie,
     addressCountry: BEDRIJF.land,
@@ -33,6 +34,12 @@ function openingHours(inst: Instellingen) {
 
 export function businessNodes(inst: Instellingen): Node[] {
   const area = BEDRIJF.werkgebied.map(name => ({ '@type': 'Place', name }));
+  const contactPoint = [
+    { '@type': 'ContactPoint', telephone: BEDRIJF.telefoon.e164, contactType: 'customer service', availableLanguage: 'nl' },
+    ...(BEDRIJF.whatsapp.e164 !== BEDRIJF.telefoon.e164
+      ? [{ '@type': 'ContactPoint', telephone: BEDRIJF.whatsapp.e164, contactType: 'sales', availableLanguage: 'nl' }]
+      : []),
+  ];
   return [
     {
       '@type': 'MotorcycleDealer',
@@ -40,22 +47,17 @@ export function businessNodes(inst: Instellingen): Node[] {
       name: BEDRIJF.naam,
       alternateName: BEDRIJF.kort,
       url: SITE_URL,
-      logo: abs('/logo-djm.png'),
-      image: abs('/logo-djm.png'),
+      logo: abs('/logo-mst.png'),
+      image: abs('/logo.png'),
       telephone: BEDRIJF.telefoon.e164,
-      email: BEDRIJF.email,
+      ...(BEDRIJF.email && { email: BEDRIJF.email }),
       address: address(),
-      geo: { '@type': 'GeoCoordinates', latitude: BEDRIJF.geo.lat, longitude: BEDRIJF.geo.lng },
       hasMap: BEDRIJF.mapsUrl,
       openingHoursSpecification: openingHours(inst),
       areaServed: area,
-      priceRange: '€€',
       currenciesAccepted: 'EUR',
-      knowsAbout: ['Occasion motoren', 'Motoronderhoud', 'Motor inkoop', 'Winterstalling', 'Motoronderdelen en accessoires'],
-      contactPoint: [
-        { '@type': 'ContactPoint', telephone: BEDRIJF.telefoon.e164, contactType: 'customer service', availableLanguage: 'nl' },
-        { '@type': 'ContactPoint', telephone: BEDRIJF.mobiel.e164, contactType: 'sales', availableLanguage: 'nl' },
-      ],
+      knowsAbout: ['Motoronderhoud', 'Motorreparatie', 'Motorbanden', 'Winterstalling', 'Occasion motoren', 'Motor inkoop'],
+      contactPoint,
       department: { '@id': WERKPLAATS_ID },
     },
     {
@@ -65,7 +67,6 @@ export function businessNodes(inst: Instellingen): Node[] {
       url: abs('/werkplaats'),
       telephone: BEDRIJF.telefoon.e164,
       address: address(),
-      geo: { '@type': 'GeoCoordinates', latitude: BEDRIJF.geo.lat, longitude: BEDRIJF.geo.lng },
       openingHoursSpecification: openingHours(inst),
       areaServed: area,
       parentOrganization: { '@id': ORG_ID },

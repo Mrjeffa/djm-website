@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { isInternPad, isWebadres } from '@/lib/tekst';
 
-// Markdown-subset uit de DJM-app (blog, lange teksten, dienstpagina's): ## tussenkop,
+// Markdown-subset uit de app (blog, lange teksten, dienstpagina's): ## tussenkop,
 // lege regel = nieuwe alinea, "- " = opsomming, **vet**, [tekst](/pad) en [tekst](https://…).
 // Nooit HTML doorlaten: alles wordt als tekst gerenderd (React escapet). Links alleen naar een
 // eigen pad of https; al het andere (javascript:, //ander-domein, data:) wordt gewone tekst.
@@ -29,7 +29,7 @@ const blokken = (source: string) => source.replace(/\r/g, '').split(/\n\s*\n/).m
 
 export default function Markdown({ source }: { source: string }) {
   return (
-    <div className="prose-djm">
+    <div className="prose-site">
       {blokken(source).map((block, i) => {
         if (block.startsWith('## ')) return <h2 key={i}>{inline(block.slice(3), i)}</h2>;
         const lines = block.split('\n');

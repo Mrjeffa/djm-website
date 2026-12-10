@@ -15,8 +15,8 @@ import JsonLd from '@/components/JsonLd';
 
 type Params = { merk?: string; categorie?: string; maxPrijs?: string; maxKm?: string; sort?: string };
 
-const TITEL = 'Motor occasions in Tholen, Zeeland';
-const DESCRIPTION = 'Bekijk de gebruikte motoren van De Jonge Motoren in Tholen. Met foto\'s, bouwjaar, kilometerstand en prijs. Plan een gratis proefrit, vlak bij Bergen op Zoom.';
+const TITEL = `Motor occasions in ${BEDRIJF.plaats}`;
+const DESCRIPTION = `Bekijk de gebruikte motoren van ${BEDRIJF.naam} in ${BEDRIJF.plaats}. Met foto's, bouwjaar, kilometerstand en prijs. Plan een gratis proefrit.`;
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
   const p = await searchParams;
@@ -31,11 +31,11 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   };
 }
 
-const KOPEN_TEKST = `Bij ${BEDRIJF.naam} koop je een gebruikte motor van een zaak die al ${BEDRIJF.jarenErvaring} jaar in ${BEDRIJF.plaats} zit. Je ziet de motor in het echt, je maakt een proefrit en je stelt je vragen aan de mensen die de motor hebben ingekocht.
+const KOPEN_TEKST = `Bij ${BEDRIJF.naam} in ${BEDRIJF.plaats} zie je de motor in het echt, maak je eerst een proefrit en stel je je vragen aan de mensen die de motor hebben ingekocht.
 
 Een proefrit is gratis. Neem een geldig rijbewijs mee dat past bij de motor (A of A2), je eigen helm en motorkleding. Bel of app vooraf, dan staat de motor klaar.
 
-Wil je je huidige motor kwijt? Laat hem taxeren via [motor verkopen](/motor-verkopen). Twijfel je over een motor die je elders wilt kopen? Onze [werkplaats](/werkplaats) doet ook aankoopkeuringen.`;
+Wil je je huidige motor kwijt? Laat hem taxeren via [motor verkopen](/motor-verkopen). Twijfel je over een motor die je elders wilt kopen? Na de aankoop kan onze [werkplaats](/werkplaats) het onderhoud van je motor verzorgen.`;
 
 const SORTERINGEN: Sortering[] = ['nieuw', 'prijs-op', 'prijs-af', 'km'];
 
@@ -125,7 +125,7 @@ export default async function OccasionsPage({ searchParams }: { searchParams: Pr
       <section className="border-t border-line bg-surface-2 py-16 lg:py-20" aria-labelledby="kopen-titel">
         <div className="container-site grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 id="kopen-titel" className="text-[clamp(2rem,4vw,3rem)]">{cms.tekst('occasions.kopen.titel', `Een occasion kopen bij ${BEDRIJF.naam}`)}</h2>
+            <h2 id="kopen-titel" className="text-[clamp(2rem,4vw,3rem)]">{cms.tekst('occasions.kopen.titel', `Een occasion kopen bij ${BEDRIJF.kort}`)}</h2>
             <div className="mt-6"><Markdown source={cms.tekst('occasions.kopen.tekst', KOPEN_TEKST)} /></div>
           </div>
           <div>

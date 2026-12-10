@@ -24,10 +24,10 @@ const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'De Jonge Motoren | Motor occasions en werkplaats in Tholen',
-    template: '%s | De Jonge Motoren',
+    default: `${BEDRIJF.naam} | Motoronderhoud, reparatie en occasions`,
+    template: `%s | ${BEDRIJF.naam}`,
   },
-  description: 'Motorzaak in Tholen, Zeeland. Motor occasions kopen, je motor verkopen, onderhoud, winterstalling en onderdelen. Al 25 jaar aan de Stevinweg 14.',
+  description: `Motorzaak in ${BEDRIJF.plaats} (gemeente ${BEDRIJF.gemeente}, ${BEDRIJF.provincie}). Onderhoud en reparatie, banden, winterstalling, occasions en je motor verkopen.`,
   applicationName: BEDRIJF.naam,
   formatDetection: { telephone: false },
   openGraph: { type: 'website', locale: 'nl_NL', siteName: BEDRIJF.naam },

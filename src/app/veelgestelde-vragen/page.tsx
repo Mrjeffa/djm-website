@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BEDRIJF, whatsappUrl, OG_IMAGE } from '@/lib/site';
+import { BEDRIJF, belOfApp, whatsappUrl, OG_IMAGE } from '@/lib/site';
 import { breadcrumb, faqNode, graph, webPage } from '@/lib/schema';
 import { getFaqs } from '@/lib/faq';
 import { getCms } from '@/lib/cms';
@@ -8,7 +8,7 @@ import FaqList from '@/components/FaqList';
 import JsonLd from '@/components/JsonLd';
 
 const TITEL = 'Veelgestelde vragen';
-const DESCRIPTION = 'Antwoorden op vragen over occasions kopen, je motor verkopen, onderhoud, winterstalling en openingstijden bij De Jonge Motoren in Tholen.';
+const DESCRIPTION = `Antwoorden op vragen over occasions kopen, je motor verkopen, onderhoud, winterstalling en openingstijden bij ${BEDRIJF.naam} in ${BEDRIJF.plaats}.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getCms()).seo('faq', 'Veelgestelde vragen over kopen, verkopen en onderhoud', DESCRIPTION);
@@ -35,7 +35,7 @@ export default async function FaqPage() {
         crumbs={[{ name: TITEL, path: '/veelgestelde-vragen' }]}
         eyebrow="Hulp"
         title={TITEL}
-        intro={`Staat je vraag er niet bij? Bel ${BEDRIJF.telefoon.label} of stuur een WhatsApp naar ${BEDRIJF.mobiel.label}.`}
+        intro={`Staat je vraag er niet bij? ${belOfApp(true)}.`}
       >
         <nav aria-label="Onderwerpen" className="mt-8 flex flex-wrap gap-2">
           {groepen.map(g => <a key={g.id} href={`#${g.id}`} className="btn btn-outline !min-h-11 !px-4">{g.titel}</a>)}

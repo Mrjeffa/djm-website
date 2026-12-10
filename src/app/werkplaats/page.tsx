@@ -14,8 +14,8 @@ import WerkplaatsForm from '@/components/forms/WerkplaatsForm';
 import FaqList from '@/components/FaqList';
 import JsonLd from '@/components/JsonLd';
 
-const TITEL = 'Motor onderhoud en reparatie in Tholen';
-const DESCRIPTION = 'De werkplaats van De Jonge Motoren in Tholen: kleine en grote beurt, banden, ketting, remmen, diagnose, schadeherstel en aankoopkeuring. Vraag online een afspraak aan.';
+const TITEL = `Motor onderhoud en reparatie in ${BEDRIJF.plaats}`;
+const DESCRIPTION = `De werkplaats van ${BEDRIJF.naam} in ${BEDRIJF.plaats}: kleine en grote beurt, reparaties, banden en winterstalling. Vraag online een afspraak aan.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getCms()).seo('werkplaats', TITEL, DESCRIPTION);
@@ -49,7 +49,7 @@ export default async function WerkplaatsPage() {
         crumbs={[{ name: 'Werkplaats', path: '/werkplaats' }]}
         eyebrow="Werkplaats"
         title={TITEL}
-        intro={<Tekst waarde={cms.tekst('werkplaats.intro', `De werkplaats van ${BEDRIJF.naam} aan de ${BEDRIJF.straat} onderhoudt en repareert motoren van klanten uit ${BEDRIJF.plaats}, Bergen op Zoom en omgeving. Vraag hieronder een afspraak aan; we bellen je om de datum te bevestigen.`)} />}
+        intro={<Tekst waarde={cms.tekst('werkplaats.intro', `De werkplaats van ${BEDRIJF.naam} aan de ${BEDRIJF.straat} in ${BEDRIJF.plaats} onderhoudt en repareert motoren. Vraag hieronder een afspraak aan; we bellen je om de datum te bevestigen.`)} />}
       >
         <a href="#afspraak" className="btn btn-primary mt-8">Vraag een afspraak aan <ArrowRight size={18} aria-hidden /></a>
       </PageHeader>
@@ -116,7 +116,7 @@ export default async function WerkplaatsPage() {
             <Tekst className="mt-4 text-muted" waarde={cms.tekst('werkplaats.afspraak.tekst', CONTENT_FALLBACK.service_intro)} />
             <div className="mt-8 flex gap-4 border-l-4 border-ink bg-surface-2 p-5">
               <Smartphone size={24} className="shrink-0" aria-hidden />
-              <p className="text-sm">{cms.tekst('werkplaats.app.tekst', 'Ben je al klant? Plan je afspraak dan in de DJM-app. Daar zie je ook de onderhoudshistorie van je motor.')}</p>
+              <p className="text-sm">{cms.tekst('werkplaats.app.tekst', 'Ben je al klant? Plan je afspraak dan in de app. Daar zie je ook de onderhoudshistorie van je motor.')}</p>
             </div>
             <Link href="/winterstalling" className="link-arrow mt-8">Lees over winterstalling <ArrowRight size={16} aria-hidden /></Link>
           </div>

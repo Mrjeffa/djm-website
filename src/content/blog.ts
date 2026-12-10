@@ -73,7 +73,7 @@ Kies de **Honda** als je net begint en een rustige, zuinige motor wilt. Kies de 
     titel: 'Wat kost een motorverzekering?',
     beschrijving: 'WA, beperkt casco of allrisk: wat dekt elke motorverzekering, waar hangt de premie van af en welke dekking past bij een occasion?',
     gepubliceerd: '2026-05-02',
-    bijgewerkt: '2026-10-28',
+    bijgewerkt: '2026-12-10',
     leestijd: 4,
     categorie: 'Verzekering',
     inhoud: `
@@ -100,7 +100,7 @@ Allrisk dekt ook schade aan je eigen motor als je zelf een ongeluk veroorzaakt. 
 
 ## Welke dekking past bij een occasion?
 
-Voor een gebruikte motor van een paar jaar oud kiezen veel rijders WA met beperkt casco. Bij een jonge, dure motor kan allrisk de moeite waard zijn. Twijfel je, laat je dan adviseren door je verzekeraar.
+Voor een gebruikte motor van een paar jaar oud kiezen veel rijders WA met beperkt casco. Bij een nieuwe of dure motor kan allrisk de moeite waard zijn. Twijfel je, laat je dan adviseren door je verzekeraar.
     `.trim(),
   },
   {
@@ -108,7 +108,7 @@ Voor een gebruikte motor van een paar jaar oud kiezen veel rijders WA met beperk
     titel: '5 onderhoudstaken die je zelf aan je motor kunt doen',
     beschrijving: 'Bandenspanning, ketting, olie, verlichting en luchtfilter: dit kun je zelf controleren, en dit laat je beter aan de werkplaats over.',
     gepubliceerd: '2026-04-14',
-    bijgewerkt: '2026-10-28',
+    bijgewerkt: '2026-12-10',
     leestijd: 5,
     categorie: 'Onderhoud',
     inhoud: `
@@ -141,7 +141,7 @@ Een vuil luchtfilter kost vermogen en brandstof. Een schuimfilter kun je reinige
 - Injectie of carburateur afstellen
 - Banden monteren en balanceren
 
-Twijfel je, laat het dan nakijken. De [werkplaats van De Jonge Motoren](/werkplaats) helpt je verder.
+Twijfel je, laat het dan nakijken. Onze [werkplaats](/werkplaats) helpt je verder.
     `.trim(),
   },
 ];

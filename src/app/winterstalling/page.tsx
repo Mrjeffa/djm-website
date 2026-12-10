@@ -11,8 +11,8 @@ import WinterstallingForm from '@/components/forms/WinterstallingForm';
 import FaqList from '@/components/FaqList';
 import JsonLd from '@/components/JsonLd';
 
-const TITEL = 'Motor winterstalling in Tholen';
-const DESCRIPTION = 'Winterstalling voor je motor bij De Jonge Motoren in Tholen, Zeeland. Te combineren met een poetsbeurt of onderhoud. Bekijk de tarieven en meld je motor aan.';
+const TITEL = `Motor winterstalling in ${BEDRIJF.plaats}`;
+const DESCRIPTION = `Winterstalling voor je motor bij ${BEDRIJF.naam} in ${BEDRIJF.plaats}, ${BEDRIJF.provincie}. Te combineren met een poetsbeurt of onderhoud. Bekijk de tarieven en meld je motor aan.`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getCms()).seo('winterstalling', TITEL, DESCRIPTION);
@@ -42,12 +42,12 @@ export default async function WinterstallingPage() {
 
   const faqs = [
     ...(basis ? [{
-      vraag: 'Wat kost winterstalling bij De Jonge Motoren?',
+      vraag: `Wat kost winterstalling bij ${BEDRIJF.kort}?`,
       antwoord: `Winterstalling kost ${euro(basis)} voor 6 maanden${extraMaand ? `. Blijft je motor langer staan, dan betaal je ${euro(extraMaand)} per extra maand` : ''}. Combineer je de stalling met een poets- of onderhoudsbeurt, dan geldt de pakketprijs uit de tabel op deze pagina.`,
     }] : []),
     {
       vraag: 'Hoe meld ik mijn motor aan voor winterstalling?',
-      antwoord: `Vul het formulier op deze pagina in en kies het stallingspakket dat je wilt. ${BEDRIJF.naam} belt je om de reservering te bevestigen en een datum af te spreken waarop je de motor brengt. Bestaande klanten kunnen hun motor ook aanmelden in de DJM-app.`,
+      antwoord: `Vul het formulier op deze pagina in en kies het stallingspakket dat je wilt. ${BEDRIJF.naam} belt je om de reservering te bevestigen en een datum af te spreken waarop je de motor brengt. Bestaande klanten kunnen hun motor ook aanmelden in de app.`,
     },
     {
       vraag: 'Kan ik onderhoud laten doen tijdens de winterstalling?',
@@ -64,7 +64,7 @@ export default async function WinterstallingPage() {
             name: 'Motor winterstalling',
             serviceType: 'Winterstalling voor motoren',
             provider: { '@id': ORG_ID },
-            areaServed: ['Tholen', 'Zeeland', 'West-Brabant'],
+            areaServed: BEDRIJF.werkgebied,
             ...(basis && { offers: { '@type': 'Offer', price: basis, priceCurrency: 'EUR', description: '6 maanden winterstalling' } }),
           },
         }),

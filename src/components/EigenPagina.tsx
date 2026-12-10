@@ -1,4 +1,4 @@
-// Dienst- of infopagina die de beheerder in de DJM-app maakt (website_paginas, fase 5).
+// Dienst- of infopagina die de beheerder in de app maakt (website_paginas, fase 5).
 // De opmaak ligt vast; de app levert alleen de inhoud.
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -6,7 +6,7 @@ import { ArrowRight, Clock, Tag } from 'lucide-react';
 import { getInstellingen } from '@/lib/getInstellingen';
 import { afbeeldingSrc, afbeeldingSrcSet } from '@/lib/cms';
 import { paginaPad, type WebPagina } from '@/lib/paginas';
-import { BEDRIJF, OG_IMAGE } from '@/lib/site';
+import { BEDRIJF, OG_IMAGE, belOfApp } from '@/lib/site';
 import { ORG_ID, abs, breadcrumb, faqNode, graph, webPage } from '@/lib/schema';
 import { platteTekst } from '@/lib/tekst';
 import PageHeader from './PageHeader';
@@ -53,7 +53,7 @@ export default async function EigenPagina({ pagina: p }: { pagina: WebPagina }) 
             name: p.titel,
             description: beschrijving,
             provider: { '@id': ORG_ID },
-            areaServed: ['Tholen', 'Zeeland', 'West-Brabant'],
+            areaServed: BEDRIJF.werkgebied,
             url: abs(pad),
             ...(p.prijs && {
               offers: { '@type': 'Offer', priceCurrency: 'EUR', description: platteTekst(p.prijs), ...(prijsBedrag && { price: prijsBedrag }) },
@@ -77,7 +77,7 @@ export default async function EigenPagina({ pagina: p }: { pagina: WebPagina }) 
                 sizes="(min-width: 1024px) 60vw, 100vw" alt={p.afbeelding.alt} width={p.afbeelding.breedte || 1100}
                 height={p.afbeelding.hoogte || 825} className="mb-10 w-full object-cover" />
             )}
-            {p.inhoud.trim() && <div className="[&_.prose-djm>:first-child]:!mt-0"><Markdown source={p.inhoud} /></div>}
+            {p.inhoud.trim() && <div className="[&_.prose-site>:first-child]:!mt-0"><Markdown source={p.inhoud} /></div>}
           </div>
           <aside className="order-first lg:order-none lg:col-span-5 xl:col-span-4">
             <div className="space-y-4 lg:sticky lg:top-28">
@@ -97,7 +97,7 @@ export default async function EigenPagina({ pagina: p }: { pagina: WebPagina }) 
               )}
               <div className="border-l-4 border-red bg-surface-2 p-6">
                 <p className="font-semibold">Vragen?</p>
-                <p className="mt-1 text-sm text-muted">Bel {BEDRIJF.telefoon.label} of stuur een WhatsApp naar {BEDRIJF.mobiel.label}.</p>
+                <p className="mt-1 text-sm text-muted">{belOfApp(true)}.</p>
                 <Link href="/contact" className="link-arrow mt-3 text-sm">Contact en route</Link>
               </div>
             </div>
@@ -119,7 +119,7 @@ export default async function EigenPagina({ pagina: p }: { pagina: WebPagina }) 
           <div className="container-site grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 id="afspraak-titel" className="text-[clamp(2rem,4vw,3rem)]">Afspraak aanvragen</h2>
-              <p className="mt-4 text-muted">Vul het formulier in, dan bellen we je om de afspraak te bevestigen. Ben je al klant? Plan je afspraak dan in de DJM-app.</p>
+              <p className="mt-4 text-muted">Vul het formulier in, dan bellen we je om de afspraak te bevestigen. Ben je al klant? Plan je afspraak dan in de app.</p>
               <Link href="/werkplaats" className="link-arrow mt-8">Alles over de werkplaats <ArrowRight size={16} aria-hidden /></Link>
             </div>
             <div className="border border-line p-6 sm:p-8 lg:col-span-7">

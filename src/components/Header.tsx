@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { BEDRIJF, HOOFDMENU } from '@/lib/site';
+import { ADRES, BEDRIJF, HOOFDMENU } from '@/lib/site';
 
 export default function Header({ status, melding }: { status: string; melding?: string }) {
   const pathname = usePathname();
@@ -26,13 +26,13 @@ export default function Header({ status, melding }: { status: string; melding?: 
       <div className="hidden border-b border-line-dark lg:block">
         <div className="container-site flex h-9 items-center justify-between text-[13px] text-muted-on-dark">
           <span>{status}</span>
-          <span>{BEDRIJF.straat}, {BEDRIJF.plaats} · <a href={`tel:${BEDRIJF.mobiel.e164}`} className="hover:text-white">{BEDRIJF.mobiel.label}</a></span>
+          <span>{BEDRIJF.straat}, {BEDRIJF.plaats} · <a href={`tel:${BEDRIJF.telefoon.e164}`} className="hover:text-white">{BEDRIJF.telefoon.label}</a></span>
         </div>
       </div>
       <div className="container-site flex h-16 items-center justify-between gap-6 lg:h-[72px]">
         <Link href="/" className="shrink-0" aria-label={`${BEDRIJF.naam}, naar de homepage`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-djm.webp" alt={BEDRIJF.naam} width={560} height={234} className="h-11 w-auto lg:h-12" />
+          <img src="/logo-mst.webp" alt={BEDRIJF.naam} width={560} height={234} className="h-11 w-auto lg:h-12" />
         </Link>
 
         <nav aria-label="Hoofdmenu" className="hidden lg:block">
@@ -87,7 +87,7 @@ export default function Header({ status, melding }: { status: string; melding?: 
           </ul>
           <div className="container-site space-y-3 pb-28 text-muted-on-dark">
             <p>{status}</p>
-            <p>{BEDRIJF.straat}, {BEDRIJF.postcode} {BEDRIJF.plaats}</p>
+            <p>{ADRES}</p>
           </div>
         </nav>
       )}

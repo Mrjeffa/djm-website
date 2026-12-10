@@ -10,7 +10,7 @@ type Veld = 'pakket' | 'merk' | 'naam' | 'telefoon' | 'email';
 
 const STANDAARD = ['Winterstalling', 'Winterstalling met poetsbeurt', 'Winterstalling met kleine beurt', 'Winterstalling met grote beurt'];
 
-// Zelfde namen als op de stallingslijst in de DJM-app ("Alleen stalling", "Met poetsbeurt", ...)
+// Zelfde namen als op de stallingslijst in de app ("Alleen stalling", "Met poetsbeurt", ...)
 const pakketVoorLijst = (naam: string) =>
   naam.trim().replace(/^winterstalling$/i, 'Alleen stalling').replace(/^winterstalling met /i, 'Met ');
 
